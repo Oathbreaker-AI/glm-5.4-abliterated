@@ -1,6 +1,6 @@
 # GLM-5.4 Uncensored API: GLM-5.4 Abliterated
 
-A guide to **GLM-5.4 Abliterated**, the uncensored version of Z.ai's newest flagship: what it is, what it costs, and tested setup files for Claude Code, Codex, OpenCode and Hermes.
+A guide to **GLM-5.4 Abliterated**, the uncensored version of Z.ai's newest flagship: what it is, what it costs, and tested setup files for Claude Code, Codex, OpenCode, OpenClaw and Hermes.
 
 [Oathbreaker AI](https://oathbreaker.ai/models/glm-5-4-abliterated?utm_source=github&utm_medium=readme&utm_campaign=glm-5-4-abliterated&utm_content=intro) hosts it as a prepaid API that works with OpenAI and Anthropic clients. It went live on December 23, 2026, the day Z.ai released the weights. You send ordinary requests, with no jailbreak prompt to maintain and no GPU to run.
 
@@ -24,7 +24,7 @@ A guide to **GLM-5.4 Abliterated**, the uncensored version of Z.ai's newest flag
 - [What we tested on launch day](#what-we-tested-on-launch-day)
 - [Quick start](#quick-start)
 - [Prices and limits](#prices-and-limits)
-- [Set up GLM-5.4 in your coding agent](#set-up-glm-54-in-your-coding-agent): [Claude Code](#claude-code) · [Codex](#codex) · [OpenCode](#opencode) · [Hermes](#hermes) · [Any OpenAI-compatible client](#any-openai-compatible-client)
+- [Set up GLM-5.4 in your coding agent](#set-up-glm-54-in-your-coding-agent): [Claude Code](#claude-code) · [Codex](#codex) · [OpenCode](#opencode) · [OpenClaw](#openclaw) · [Hermes](#hermes) · [Any OpenAI-compatible client](#any-openai-compatible-client)
 - [Send GLM-5.4 a screenshot](#send-glm-54-a-screenshot)
 - [Settings worth having before an agent gets a shell](#settings-worth-having-before-an-agent-gets-a-shell)
 - [Questions](#questions)
@@ -189,6 +189,19 @@ opencode run --model oathbreaker/oathbreaker-glm-5.4 "Reply with OK"
 
 Image input is switched on in both files, so you can attach a screenshot. Full guide: [OpenCode setup](https://oathbreaker.ai/agents/opencode?utm_source=github&utm_medium=readme&utm_campaign=glm-5-4-abliterated&utm_content=opencode).
 
+### OpenClaw
+
+OpenClaw connects through Oathbreaker's provider plugin. GLM-5.4 needs `openclaw-oathbreaker` 2026.12.24 or later:
+
+```sh
+openclaw plugins install clawhub:@jirwincline/openclaw-oathbreaker
+openclaw onboard --auth-choice oathbreaker-api-key
+openclaw models set oathbreaker/oathbreaker-glm-5.4
+openclaw infer model run --prompt "Reply with OK"
+```
+
+The plugin gives GLM-5.4 its whole 1,048,576-token window and switches on image input. Full guide: [OpenClaw setup](https://oathbreaker.ai/agents/openclaw?utm_source=github&utm_medium=readme&utm_campaign=glm-5-4-abliterated&utm_content=openclaw).
+
 ### Hermes
 
 Outside any Hermes conversation, run `hermes model`, choose **Custom endpoint** and enter:
@@ -285,7 +298,7 @@ Oathbreaker AI, operated by Formacha LLC. GLM-5.4 itself comes from Z.ai; Oathbr
 ## How this repo is checked
 
 - **Every week, automatically.** `node scripts/verify.mjs` (Node.js 22 or later, no key needed) compares the setup files, prices, context and output limits and the cost example above with the live `GET /v1/models`. It runs on every push and every Monday.
-- **In the agents themselves.** On December 24, 2026, Claude Code 2.1.358, Codex 0.180.0 and OpenCode 1.19.6 each loaded these files and connected to the API.
+- **In the agents themselves.** On December 24, 2026, Claude Code 2.1.358, Codex 0.180.0 and OpenCode 1.19.6 each loaded these files and connected to the API. OpenClaw 2026.12.20 installed the plugin and listed GLM-5.4 with its full context and image input.
 
 Something not working? Open an issue with the tool, its version and the error message, without your key.
 
