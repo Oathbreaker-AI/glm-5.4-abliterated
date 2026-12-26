@@ -144,7 +144,7 @@ Coding agents send the whole conversation again on every step, so most of their 
 | Context window | 1,048,576 tokens, shared by input, a safety margin and the output you ask for |
 | Maximum output | 32,768 tokens per request, including reasoning; 8,192 if you don't set `max_tokens` |
 | Function calling | Up to 128 tool definitions, streamed or not |
-| Reasoning effort | `low`, `high` or `max`. If you leave it out: `high` for a plain question, `low` for an agent step with tools |
+| Reasoning effort | `low`, `high` or `max`. If you leave it out, GLM-5.4 runs at `high`, with or without tools |
 | Images | PNG, JPEG, WebP and GIF, up to 64 per request |
 | Request size | 6,291,456 bytes (6 MiB), up to 2,048 messages |
 <!-- limits:end -->

@@ -44,6 +44,12 @@ const codex = Object.fromEntries(read("configs/codex/config.toml").split("\n")
 if (codex.model !== MAIN) fail(`codex: model is ${codex.model}, expected ${MAIN}`);
 if (codex.base_url !== "https://oathbreaker.ai/v1" || codex.env_key !== "OATHBREAKER_API_KEY" || codex.wire_api !== "responses") fail("codex: provider settings changed");
 
+// The compaction setting Oathbreaker's own Claude Code guide gives today.
+const guide = await fetch("https://oathbreaker.ai/connect.md", { signal: AbortSignal.timeout(20_000) });
+if (!guide.ok) throw new Error(`GET /connect.md answered HTTP ${guide.status}`);
+const compactWindow = /CLAUDE_CODE_AUTO_COMPACT_WINDOW=(\d+)/.exec(await guide.text())?.[1];
+if (!compactWindow) fail("https://oathbreaker.ai/connect.md no longer gives CLAUDE_CODE_AUTO_COMPACT_WINDOW");
+
 // Claude Code: GLM-5.4 does the main work, GLM-5.3 Flash the background (Haiku) jobs.
 model(BACKGROUND);
 for (const file of ["configs/claude-code/env.sh", "configs/claude-code/env.ps1"]) {
@@ -54,6 +60,8 @@ for (const file of ["configs/claude-code/env.sh", "configs/claude-code/env.ps1"]
   }
   if (set("ANTHROPIC_DEFAULT_HAIKU_MODEL") !== BACKGROUND) fail(`${file}: the Haiku alias should be ${BACKGROUND}`);
   if (/ANTHROPIC_BASE_URL\W+https:\/\/oathbreaker\.ai\/v1/.test(text)) fail(`${file}: Claude Code's base URL must not end in /v1`);
+  const compact = /CLAUDE_CODE_AUTO_COMPACT_WINDOW\W+(\d+)/.exec(text)?.[1];
+  if (compactWindow && compact !== compactWindow) fail(`${file}: CLAUDE_CODE_AUTO_COMPACT_WINDOW ${compact}, live guide ${compactWindow}`);
 }
 
 // README price table, USD per million tokens.
